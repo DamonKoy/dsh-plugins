@@ -149,7 +149,11 @@ export default {
       description:
         'Mask sensitive strings (API keys, bearer tokens, JWTs, private keys, connection-string passwords, configured secrets) in text or any JSON value before it is logged or shown. Use it before persisting, sharing, or echoing data that may contain credentials.',
       parameters: {
-        value: { type: 'json', description: 'Text or JSON value to redact' },
+        type: 'object',
+        properties: {
+          value: { description: 'Text or JSON value to redact' },
+        },
+        additionalProperties: true,
       },
       output: {
         schema: { type: 'object', additionalProperties: true },
